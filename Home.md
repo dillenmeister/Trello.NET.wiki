@@ -1,3 +1,5 @@
+Getting started with Trello.NET is simple!
+
 ### 1) Install Trello.NET from NuGet
 
     Install-Package TrelloNet
