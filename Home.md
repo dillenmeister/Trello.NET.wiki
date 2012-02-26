@@ -29,3 +29,5 @@ The user will receive a token, call Authorize with it:
     trello.Lists.Add("Done", board);
 
     trello.Cards.Add("My card", todoList);
+
+[Look at some more examples](https://github.com/dillenmeister/trellonet/wiki/Examples)
