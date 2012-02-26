@@ -1,1 +1,1 @@
-Welcome to the trellonet wiki!
+* [Getting started](https://github.com/dillenmeister/trellonet/wiki/Getting-started)
