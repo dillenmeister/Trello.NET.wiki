@@ -75,6 +75,11 @@ Some examples of what you can do:
 	// Comment on a card
 	trello.Cards.AddComment(aNewCard, "My comment");
 
+	// Update entire card (also works for list, board and checklist)
+	aNewCard.Name = "an updated name";
+	aNewCard.Desc = "an updated description";
+	trello.Cards.Update(aNewCard);
+
 	// Create a checklist
 	var aNewChecklist = trello.Checklists.Add("My checklist", aNewBoard);
 
@@ -83,3 +88,7 @@ Some examples of what you can do:
 
 	// Add check items
 	trello.Checklists.AddCheckItem(aNewChecklist, "My check item");
+
+	// Do things asynchronously! Same API as the sync one, except the methods returns Task.
+	Task<IEnumerable<Card>> cardsTask = trello.Async.Cards.ForMe();
+	cardsTask.Wait();	
