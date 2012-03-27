@@ -22,12 +22,15 @@ The user will receive a token, call Authorize with it:
     trello.Authorize("[the token the user got]");
 
 ### 5) Start doing stuff!
-    var board = trello.Boards.Add("My Board");
+    var myBoard = trello.Boards.Add("My Board");
 
-    var todoList = trello.Lists.Add("To Do", board);
-    trello.Lists.Add("Doing", board);
-    trello.Lists.Add("Done", board);
+    var todoList = trello.Lists.Add("To Do", myBoard);
+    trello.Lists.Add("Doing", myBoard);
+    trello.Lists.Add("Done", myBoard);
 
     trello.Cards.Add("My card", todoList);
+
+    foreach(var list in trello.Lists.ForBoard(myBoard))
+        Console.WriteLine(list.Name);
 
 [Look at some more examples](https://github.com/dillenmeister/trellonet/wiki/Examples)
