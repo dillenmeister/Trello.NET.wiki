@@ -5,7 +5,7 @@ Getting started with Trello.NET is simple!
     Install-Package TrelloNet
 
 ### 2) Get your application key
-Visit https://trello.com/1/appKey/generate to get your application key.
+Visit [https://trello.com/1/appKey/generate](https://trello.com/1/appKey/generate) to get your application key.
 
 ### 3) Create an instance of `Trello`
 Pass the application key to the constructor when creating the Trello object.
