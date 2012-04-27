@@ -48,6 +48,10 @@ Some examples of what you can do:
 	// Get a token
 	var token = trello.Tokens.WithToken("[a token]");
 
+	// Get all actions since last view
+	foreach (Action action in trello.Actions.ForMe(since: Since.LastView))
+		Console.WriteLine(action.Date);
+
 	// Create a new board
 	var aNewBoard = trello.Boards.Add(new NewBoard("A new board"));
 
