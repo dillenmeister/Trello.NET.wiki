@@ -109,6 +109,6 @@ Some examples of what you can do:
 	Task<IEnumerable<Card>> cardsTask = trello.Async.Cards.ForMe();
 	cardsTask.Wait();	
 
-        // Fetch actions and notifications without having to deal with paging (use namespace TrelloNet.Extensions)
+	// Fetch actions and notifications without having to deal with paging (use namespace TrelloNet.Extensions)
 	IEnumerable<Action> allActionsForABoard = trello.Actions.AutoPaged().ForBoard(aNewBoard);
 	IEnumerable<Notification> allMyNotifications = trello.Notifications.AutoPaged().ForMe();
