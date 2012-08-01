@@ -1,5 +1,5 @@
 Some examples of what you can do:
-
+```csharp
 	// Get a member
 	var memberTrello = trello.Members.WithId("trello");
 
@@ -112,3 +112,4 @@ Some examples of what you can do:
 	// Fetch actions and notifications without having to deal with paging (use namespace TrelloNet.Extensions)
 	IEnumerable<Action> allActionsForABoard = trello.Actions.AutoPaged().ForBoard(aNewBoard);
 	IEnumerable<Notification> allMyNotifications = trello.Notifications.AutoPaged().ForMe();
+```
