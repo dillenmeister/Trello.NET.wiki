@@ -33,4 +33,4 @@ The user will receive a token, call Authorize with it:
     foreach(var list in trello.Lists.ForBoard(myBoard))
         Console.WriteLine(list.Name);
 
-[Look at some more examples](https://github.com/dillenmeister/trellonet/wiki/Examples)
+[Look at some more examples](https://github.com/dillenmeister/Trello.NET/wiki/Examples)
