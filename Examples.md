@@ -1,71 +1,74 @@
 Some examples of what you can do:
 ```csharp
 	// Get a member
-	var memberTrello = trello.Members.WithId("trello");
+	Member memberTrello = trello.Members.WithId("trello");
 
 	// Get the authenticated member
-	var me = trello.Members.Me();
+	Member me = trello.Members.Me();
+	Console.WriteLine(me.FullName);
 
 	// Get a board
-	var theTrelloDevBoard = trello.Boards.WithId("4d5ea62fd76aa1136000000c");
+	Board theTrelloDevBoard = trello.Boards.WithId("4d5ea62fd76aa1136000000c");
+	Console.WriteLine(theTrelloDevBoard.Name);
 
 	// Get an organization
-	var trelloApps = trello.Organizations.WithId("trelloapps");
+	Organization trelloApps = trello.Organizations.WithId("trelloapps");
+	Console.WriteLine(trelloApps.DisplayName);
 
 	// Get all members of a board
-	var membersOfTrelloDevBoard = trello.Members.ForBoard(theTrelloDevBoard);
+	IEnumerable<Member> membersOfTrelloDevBoard = trello.Members.ForBoard(theTrelloDevBoard);
 	
 	// Get all owners of a board
-	var ownersOfTrelloDevBoard = trello.Members.ForBoard(theTrelloDevBoard, MemberFilter.Owners);
+	IEnumerable<Member> ownersOfTrelloDevBoard = trello.Members.ForBoard(theTrelloDevBoard, MemberFilter.Owners);
 
 	// Get all members of an organization
-	var membersInTrelloAppsOrg = trello.Members.ForOrganization(trelloApps);
+	IEnumerable<Member> membersInTrelloAppsOrg = trello.Members.ForOrganization(trelloApps);
 
 	// Get all boards of a member
-	var allMyBoards = trello.Boards.ForMember(me);
+	IEnumerable<Board> allMyBoards = trello.Boards.ForMember(me);
 
 	//Get all boards of an organization
-	var allBoardsOfTrelloAppsOrg = trello.Boards.ForOrganization(trelloApps);
+	IEnumerable<Board> allBoardsOfTrelloAppsOrg = trello.Boards.ForOrganization(trelloApps);
 
 	// Get all closed boards of an organization
-	var closedBoardsOfTrelloAppsOrg = trello.Boards.ForOrganization(trelloApps, BoardFilter.Closed);
+	IEnumerable<Board> closedBoardsOfTrelloAppsOrg = trello.Boards.ForOrganization(trelloApps, BoardFilter.Closed);
 
 	// Get all lists on a board
-	var allListsInTheTrelloDevBoard = trello.Lists.ForBoard(theTrelloDevBoard);
+	IEnumerable<List> allListsInTheTrelloDevBoard = trello.Lists.ForBoard(theTrelloDevBoard);
 
 	// Get all cards on a board
-	var allCardsOnTheTrelloDevBoard = trello.Cards.ForBoard(theTrelloDevBoard);
+	IEnumerable<Card> allCardsOnTheTrelloDevBoard = trello.Cards.ForBoard(theTrelloDevBoard);
 
 	// Get all cards assigned to a member
-	var allCardsAssignedToMe = trello.Cards.ForMember(me);
+	IEnumerable<Card> allCardsAssignedToMe = trello.Cards.ForMember(me);
 
 	// Get all organizations that a member belongs to
-	var allMyOrganizations = trello.Organizations.ForMember(me);
+	IEnumerable<Organization> allMyOrganizations = trello.Organizations.ForMember(me);
 
 	// Get unread notifications
-	var notifications = trello.Notifications.ForMe(readFilter: ReadFilter.Unread);
+	IEnumerable<Notification> notifications = trello.Notifications.ForMe(readFilter: ReadFilter.Unread);
 
 	// Get a token
-	var token = trello.Tokens.WithToken("[a token]");
+	Token token = trello.Tokens.WithToken("[a token]");
 
 	// Get all actions since last view
 	foreach (Action action in trello.Actions.ForMe(since: Since.LastView))
 		Console.WriteLine(action.Date);
 
 	// Create a new board
-	var aNewBoard = trello.Boards.Add(new NewBoard("A new board"));
+	Board aNewBoard = trello.Boards.Add(new NewBoard("A new board"));
 
 	// Close a board
 	trello.Boards.Close(aNewBoard);
 
 	// Create a new list
-	var aNewList = trello.Lists.Add(new NewList("A new list", aNewBoard));
+	List aNewList = trello.Lists.Add(new NewList("A new list", aNewBoard));
 
 	// Archive a list
 	trello.Lists.Archive(aNewList);
 
 	// Create a card
-	var aNewCard = trello.Cards.Add(new NewCard("A new card", aNewList));
+	Card aNewCard = trello.Cards.Add(new NewCard("A new card", aNewList));
 
 	// Label card
 	trello.Cards.AddLabel(aNewCard, Color.Green);
@@ -85,7 +88,7 @@ Some examples of what you can do:
 	trello.Cards.Update(aNewCard);
 
 	// Create a checklist
-	var aNewChecklist = trello.Checklists.Add("My checklist", aNewBoard);
+	Checklist aNewChecklist = trello.Checklists.Add("My checklist", aNewBoard);
 
 	// Add the checklist to a card
 	trello.Cards.AddChecklist(aNewCard, aNewChecklist);
