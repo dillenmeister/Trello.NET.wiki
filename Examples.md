@@ -115,4 +115,12 @@ Some examples of what you can do:
 	// Fetch actions and notifications without having to deal with paging (use namespace TrelloNet.Extensions)
 	IEnumerable<Action> allActionsForABoard = trello.Actions.AutoPaged().ForBoard(aNewBoard);
 	IEnumerable<Notification> allMyNotifications = trello.Notifications.AutoPaged().ForMe();
+
+	// Example: Check all unchecked check items on all cards on a specified board async
+	var changeStateTasks = from card in trello.Cards.ForBoard(new BoardId("[a board id]"))
+			       from checkList in card.Checklists
+			       from checkItem in checkList.CheckItems
+			       where !checkItem.Checked
+			       select trello.Async.Cards.ChangeCheckItemState(card, checkList, checkItem, true);
+	Task.WaitAll(changeStateTasks.ToArray());
 ```
