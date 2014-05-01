@@ -123,4 +123,12 @@ Some examples of what you can do:
 			       where !checkItem.Checked
 			       select trello.Async.Cards.ChangeCheckItemState(card, checkList, checkItem, true);
 	Task.WaitAll(changeStateTasks.ToArray());
+
+    // If you need to call the trello api in a way that Trello.NET does not support, you can issue a custom request. 
+    // Look at the API reference https://trello.com/docs/api/index.html
+    // This example gets a list and all it's cards in the same request
+    dynamic myList = trello.Advanced.Get("/lists/1234567890abcdefghijklmn", new { cards = "all" });
+    Console.WriteLine(myList.name);
+    foreach (var card in myList.cards)
+        Console.WriteLine(card.name);
 ```
