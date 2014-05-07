@@ -18,7 +18,7 @@ var comments = trello.Actions
 var strMgs = "Activities:<br/>" + string.Join("<br/>", comments);
 ```
 
-Get all the lists a card ha been moved between:
+Get all the lists a card has been moved between:
 
 ```csharp
 var card = trello.Cards.WithId("a card id");
