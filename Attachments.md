@@ -1,5 +1,5 @@
-```csharp
 Example: Remove all attachments with the name "DevSupport" from a card 
+```csharp
 var card = trello.Cards.WithId("a card id");
 foreach (var attachment in card.Attachments.Where(a => a.Name == "DevSupport"))
     trello.Cards.RemoveAttachment(card, attachment);
