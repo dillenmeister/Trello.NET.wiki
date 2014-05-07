@@ -3,11 +3,11 @@ Each type of action is a sub class of the `Action` class. The subclasses have a 
 As an example, if you want print all create card actions for a board you could do it like this:
 
 ```csharp
-    var board = trello.Boards.WithId("a board id");
-    foreach (var action in trello.Actions.ForBoard(board).OfType<CreateCardAction>())
-    {
-        Console.WriteLine(action.Date + " " + action.Data.Card.Name);
-    }
+var board = trello.Boards.WithId("a board id");
+foreach (var action in trello.Actions.ForBoard(board).OfType<CreateCardAction>())
+{
+    Console.WriteLine(action.Date + " " + action.Data.Card.Name);
+}
 ```
 
 That will fetch all board actions from trello and then filter in memory. For performance reasons you can tell Trello.NET to only ask for specific action types by passing an additional parameter like this:
