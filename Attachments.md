@@ -5,5 +5,6 @@ trello.Cards.AddAttachment(card, new FileAttachment(@"C:\temp\image.jpg", "An im
 
 Or an array of bytes:
 ```csharp
-trello.Cards.AddAttachment(card, new BytesAttachment(File.ReadAllBytes(@"C:\temp\image.jpg"), "An image", "image.jpg"));
+trello.Cards.AddAttachment(card, new BytesAttachment(
+    File.ReadAllBytes(@"C:\temp\image.jpg"), "An image", "image.jpg"));
 ```
