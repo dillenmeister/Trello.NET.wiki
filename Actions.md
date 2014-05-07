@@ -17,3 +17,21 @@ var comments = trello.Actions
 
 var strMgs = "Activities:<br/>" + string.Join("<br/>", comments);
 ```
+
+Get all the lists a card ha been moved between:
+
+```csharp
+var card = trello.Cards.WithId("a card id");
+
+var cardMoves = trello.Actions
+	.AutoPaged() // Use this extension method and Trello.NET handles paging
+	.ForCard(card, new [] { ActionType.UpdateCard }) // Reduces response size
+	.OfType<UpdateCardMoveAction>();
+
+foreach (var cardMove in cardMoves)
+{
+	Console.WriteLine("Card moved from {0} to {1}.",
+		cardMove.Data.ListBefore,
+		cardMove.Data.ListAfter);
+}
+```
