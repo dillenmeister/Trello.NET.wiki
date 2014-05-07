@@ -48,7 +48,6 @@ foreach (var action in trello.Actions.AutoPaged().ForBoard(board,
 
 Note: There has been a while since new action types were added to Trello.NET so there might be new ones that are not recognized...
 
-```
 To add a comment to a card:
 ```csharp
 trello.Cards.AddComment(aCard, "The comment");
