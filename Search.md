@@ -8,7 +8,8 @@ It does not seem possible to search for cards in a specific list, but it is poss
 
 ```csharp
 	var listToSearch = trello.Lists.WithId(listId);
-	var searchFilter = new SearchFilter { Boards = new[] { new BoardId(listToSearch.IdBoard) } };
+	var searchFilter = new SearchFilter { Boards = new[] { 
+            new BoardId(listToSearch.IdBoard) } };
 	var cards = trello.Cards.Search(searchText, filter: searchFilter);
 	return cards.Where(c => c.IdList == listToSearch.Id);
 ```
