@@ -1,4 +1,4 @@
-<!-- language: c# -->
+```csharp
 
 Each type of action is a sub class of the `Action` class. The subclasses have a property called `Data` which contains specific information for that type of action.
 
