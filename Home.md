@@ -2,7 +2,8 @@ Getting started with Trello.NET is simple!
 
 ### ~~1) Install Trello.NET from NuGet~~
 
-    Download this Project instead and add it to your solution. Add a reference to the .dll in your Project References.
+    Download this Project instead and add it to your solution. 
+    Add a reference to the .dll in your Project References.
 
 ### 2) Get your application key
 Visit [https://trello.com/app-key](https://trello.com/app-key) to get your application key.
