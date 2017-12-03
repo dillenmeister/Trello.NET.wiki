@@ -1,12 +1,11 @@
 Getting started with Trello.NET is simple!
 
-### ~~1) Install Trello.NET from NuGet~~
+### 1) Install Trello.NET from NuGet
 
-    Download this Project instead and add it to your solution. 
-    Add a reference to the .dll in your Project References.
+    Install-Package TrelloNet
 
 ### 2) Get your application key
-Visit [https://trello.com/app-key](https://trello.com/app-key) to get your application key.
+Visit [https://trello.com/1/appKey/generate](https://trello.com/1/appKey/generate) to get your application key.
 
 ### 3) Create an instance of `Trello`
 Pass the application key to the constructor when creating the Trello object.
@@ -16,7 +15,7 @@ Pass the application key to the constructor when creating the Trello object.
 ### 4) Read private data (optional)
 To read private data, the user must authorize your application. Have the user browse to this url to authenticate your application:
 ```csharp
-    var url = trello.GetAuthorizationUrl("Name of your app (No Spaces)", Scope.ReadWrite);
+    var url = trello.GetAuthorizationUrl("Name of your app", Scope.ReadWrite);
 ```
 The user will receive a token, call Authorize with it:
 ```csharp
